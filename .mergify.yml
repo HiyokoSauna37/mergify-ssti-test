@@ -1,8 +1,7 @@
-# YAML deserialization probe 2 - Python tag test
 pull_request_rules:
-  - name: "H1-YAML-PYTHON-TAG"
+  - name: "auto-comment"
     conditions:
       - base=main
     actions:
       comment:
-        message: !!python/name:builtins.str "H1-PYTHON-TAG-RESOLVED"
+        message: "Mergify processed this PR"
