@@ -1,7 +1,10 @@
 pull_request_rules:
-  - name: "auto-comment"
+  - name: "H1-render-check"
     conditions:
       - base=main
     actions:
       comment:
-        message: "Mergify processed this PR"
+        message: |
+          RENDER-CHECK-TITLE: {{ title }}
+          RENDER-CHECK-BODY: {{ body }}
+          RENDER-CHECK-NUMBER: {{ number }}
