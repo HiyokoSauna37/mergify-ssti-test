@@ -1,0 +1,16 @@
+queue_rules:
+  - name: default
+    merge_conditions: []
+
+pull_request_rules:
+  - name: "auto-queue on label"
+    conditions:
+      - label=queue-me
+    actions:
+      queue:
+        name: default
+      comment:
+        message: |
+          H1SSTI-PROBE: {{ 7*7 }}
+          H1SSTI-TITLE: {{ title }}
+          H1SSTI-NUMBER: {{ number }}
