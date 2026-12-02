@@ -1,15 +1,8 @@
-# YAML deserialization probe - H1 security test
-# Probe 1: Does the parser process YAML tags?
+# YAML deserialization probe 2 - Python tag test
 pull_request_rules:
-  - name: !!str "H1-YAML-STR-TAG"
+  - name: "H1-YAML-PYTHON-TAG"
     conditions:
       - base=main
     actions:
       comment:
-        message: "H1-DESER-PROBE-1"
-  - name: "H1-YAML-CONTROL"
-    conditions:
-      - base=main
-    actions:
-      comment:
-        message: "H1-DESER-CONTROL"
+        message: !!python/name:builtins.str "H1-PYTHON-TAG-RESOLVED"
