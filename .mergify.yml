@@ -1,14 +1,8 @@
-queue_rules:
-  - name: default
-    merge_conditions: []
-
 pull_request_rules:
-  - name: "auto-queue on label"
+  - name: "ssti-test-comment"
     conditions:
-      - label=queue-me
+      - base=main
     actions:
-      queue:
-        name: default
       comment:
         message: |
           H1SSTI-PROBE: {{ 7*7 }}
